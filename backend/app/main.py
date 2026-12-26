@@ -12,6 +12,31 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# --- CORS_TRAVORA_START ---
+import os
+from fastapi.middleware.cors import CORSMiddleware
+
+_default_origins = [
+    'https://frontend-ilhamramadhan231.vercel.app',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+]
+_env_origins = [
+    o.strip().rstrip('/')
+    for o in os.getenv('CORS_ORIGINS', '').split(',')
+    if o.strip()
+]
+_allow_origins = list(dict.fromkeys(_default_origins + _env_origins))
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allow_origins,
+    allow_credentials=True,
+    allow_methods=['*'],
+    allow_headers=['*'],
+)
+# --- CORS_TRAVORA_END ---
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
