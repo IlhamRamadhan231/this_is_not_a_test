@@ -1,4 +1,7 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://backend-git-main-ilhamramadhan231.vercel.app"
+).replace(/\/+$/, "");
 
 export function getAuthSession() {
   if (typeof window === "undefined") return null;
